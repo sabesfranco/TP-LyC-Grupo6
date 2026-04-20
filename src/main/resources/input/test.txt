@@ -1,0 +1,96 @@
+init {
+    contador, resultado, limite : Int
+    precio, descuento, total : Float
+    nombre, mensaje : String
+}
+
+#+ Asignaciones con := y con = +#
+
+contador := 10
+resultado = 0
+limite := 32767
+precio := 199
+descuento = 15
+nombre := "Juan"
+mensaje = "Hola mundo"
+
+#+ Expresiones aritmeticas: +, -, *, / +#
+
+resultado := contador + 5
+resultado := contador - 3
+resultado := contador * 2
+resultado := precio / 4
+
+#+ Temas especiales: MOD y DIV +#
+
+resultado := 10 MOD 3
+resultado := 17 DIV 5
+
+#+ Expresion combinada con precedencia +#
+
+resultado := contador + precio * 2 - 1
+resultado := (contador + 5) * (limite - 32760)
+
+#+ Numero negativo +#
+
+resultado := -1 * contador
+
+/* Sentencia IF simple */
+
+if (contador == 10) {
+    write(resultado)
+}
+
+/* Sentencia IF con ELSE */
+
+if (precio >= 100) {
+    resultado := precio - descuento
+} else {
+    resultado := precio
+}
+
+#+ Condiciones con AND, OR, NOT +#
+
+if (contador > 0 AND resultado != 0) {
+    write(contador)
+}
+
+if (contador == 0 OR limite == 32767) {
+    write(limite)
+}
+
+if (NOT contador == 0) {
+    write(mensaje)
+}
+
+#+ WHILE normal +#
+
+while (contador > 0) {
+    resultado := resultado + contador
+    contador := contador - 1
+}
+
+#+ Tema especial: WHILE con IN +#
+
+WHILE resultado IN [1, 2, 3, 10, 20]
+DO
+    write(resultado)
+ENDWHILE
+
+#+ WHILE especial con expresiones en la lista +#
+
+WHILE contador IN [0, 5, 10, 32767]
+DO
+    resultado := contador * 2
+    write(resultado)
+ENDWHILE
+
+#+ read y write +#
+
+read(contador)
+write(contador)
+write(resultado)
+write(nombre)
+write(total)
+
+/* fin del programa de prueba */
